@@ -1,0 +1,308 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #1f2933;
+  --muted: #64748b;
+  --line: #d8dee6;
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --danger: #b91c1c;
+  --pause: #c27700;
+  --resume: #1d4ed8;
+  --idle: #475569;
+  --running: #0f766e;
+  --paused: #a16207;
+  --completed: #166534;
+  --failed: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.sidebar-brand .brand-logo {
+  width: 22px;
+  height: 22px;
+}
+
+.open-fullscreen-btn {
+  width: auto;
+  min-width: 138px;
+  padding: 6px 10px;
+  font-size: 11px;
+  background: #e8f1ff;
+  border-color: #b8cff7;
+  color: #1d4ed8;
+}
+
+.muted {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.anime-entries {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.anime-entry {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  position: relative;
+}
+
+.remove-entry-btn {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: 999px;
+  border: 1px solid #f0a5a5;
+  background: #ffeaea;
+  color: #a12626;
+  cursor: pointer;
+}
+
+.form label {
+  display: block;
+  font-size: 12px;
+  margin: 7px 0 4px;
+}
+
+input,
+select,
+button {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 8px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: #e9eef2;
+  color: var(--ink);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.success {
+  background: #1f7a44;
+  border-color: #1f7a44;
+  color: #fff;
+}
+
+.queue-add-btn {
+  margin-top: 8px;
+  border-style: dashed;
+}
+
+.center-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.center-row button {
+  width: auto;
+  min-width: 150px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.checkbox-line input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#start-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pause-btn {
+  background: var(--pause);
+  border-color: var(--pause);
+  color: #fff;
+}
+
+.resume-btn {
+  background: var(--resume);
+  border-color: var(--resume);
+  color: #fff;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  margin: 6px 0;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 2px 8px;
+  color: #fff;
+  text-transform: lowercase;
+  font-size: 11px;
+}
+
+.pill.idle,
+.pill.stopped {
+  background: var(--idle);
+}
+
+.pill.running {
+  background: var(--running);
+}
+
+.pill.paused {
+  background: var(--paused);
+}
+
+.pill.completed {
+  background: var(--completed);
+}
+
+.pill.failed {
+  background: var(--failed);
+}
+
+.info-message {
+  margin-top: 8px;
+  padding: 7px;
+  min-height: 30px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.log-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.log-list li {
+  border-top: 1px solid var(--line);
+  padding: 7px 0;
+  font-size: 12px;
+}
+
+.log-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.log-time {
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.log-warn {
+  color: #a16207;
+}
+
+.log-error {
+  color: #b91c1c;
+}

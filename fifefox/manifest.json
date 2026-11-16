@@ -1,0 +1,81 @@
+{
+  "manifest_version": 2,
+  "name": "AnimePahe Assistant",
+  "version": "0.1.0",
+  "description": "Sidebar and full-page browser automation assistant for AnimePahe episode downloads.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads",
+    "*://animepahe.si/*",
+    "*://*.animepahe.si/*",
+    "*://animepahe.com/*",
+    "*://*.animepahe.com/*",
+    "*://animepahe.org/*",
+    "*://*.animepahe.org/*",
+    "*://anmepahe.org/*",
+    "*://*.anmepahe.org/*",
+    "*://kwik.cx/*",
+    "*://*.kwik.cx/*",
+    "*://pahe.win/*",
+    "*://*.pahe.win/*"
+  ],
+  "background": {
+    "scripts": [
+      "shared/webext.js",
+      "shared/constants.js",
+      "background/background.js"
+    ],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_title": "AnimePahe Assistant",
+    "default_popup": "popup/popup.html"
+  },
+  "sidebar_action": {
+    "default_icon": "icons/icon-32.png",
+    "default_title": "AnimePahe Assistant",
+    "default_panel": "sidebar/sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://animepahe.si/*",
+        "*://*.animepahe.si/*",
+        "*://animepahe.com/*",
+        "*://*.animepahe.com/*",
+        "*://animepahe.org/*",
+        "*://*.animepahe.org/*",
+        "*://anmepahe.org/*",
+        "*://*.anmepahe.org/*",
+        "*://kwik.cx/*",
+        "*://*.kwik.cx/*",
+        "*://pahe.win/*",
+        "*://*.pahe.win/*"
+      ],
+      "js": [
+        "shared/webext.js",
+        "shared/constants.js",
+        "content/automation.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "animepahe-sidebar-assistant@example.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}

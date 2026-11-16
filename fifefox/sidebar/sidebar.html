@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AnimePahe Assistant</title>
+    <link rel="stylesheet" href="sidebar.css">
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <div class="title-row">
+          <div class="brand-title sidebar-brand">
+            <img src="../icons/icon-64.png" alt="AnimePahe Assistant" class="brand-logo" onerror="this.style.display='none'">
+          </div>
+          <button id="open-fullscreen-btn" type="button" class="open-fullscreen-btn">Open in Full Screen</button>
+        </div>
+        <p class="muted">Put the URL of the anime you want to download.</p>
+
+        <div id="anime-entries" class="anime-entries"></div>
+        <button id="add-anime-entry-btn" type="button" class="queue-add-btn">+ Add More Anime to Queue</button>
+        <datalist id="anime-url-options"></datalist>
+      </section>
+
+      <section class="panel">
+        <div class="form">
+          <label for="preferred-quality">Preferred quality</label>
+          <select id="preferred-quality" name="preferredQuality">
+            <option value="1080p" selected>1080p</option>
+            <option value="720p">720p</option>
+            <option value="360p">360p</option>
+          </select>
+
+          <div class="row">
+            <div>
+              <label for="min-delay-ms">Min delay (ms)</label>
+              <input id="min-delay-ms" name="minDelayMs" type="number" min="200" step="100" value="1200">
+            </div>
+            <div>
+              <label for="max-delay-ms">Max delay (ms)</label>
+              <input id="max-delay-ms" name="maxDelayMs" type="number" min="200" step="100" value="2600">
+            </div>
+          </div>
+
+          <label for="max-retries">Retries per episode</label>
+          <input id="max-retries" name="maxRetries" type="number" min="0" max="5" value="2">
+
+          <div class="control-row">
+            <button id="start-btn" type="button">Start</button>
+            <button id="pause-btn" type="button" class="pause-btn">Pause</button>
+            <button id="resume-btn" type="button" class="resume-btn">Resume</button>
+            <button id="stop-btn" type="button" class="danger">Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Status</h2>
+        <div class="status-line">
+          <span>Status</span>
+          <span id="status-pill" class="pill idle">idle</span>
+        </div>
+        <div class="status-line">
+          <span>Progress</span>
+          <span id="progress-text">0 / 0</span>
+        </div>
+        <div class="status-line">
+          <span>Current</span>
+          <span id="current-text">none</span>
+        </div>
+        <div class="status-line">
+          <span>Wait reason</span>
+          <span id="wait-reason-text">-</span>
+        </div>
+        <div class="status-line">
+          <span>Queue left</span>
+          <span id="queue-count-text">0</span>
+        </div>
+        <div id="info-message" class="info-message" aria-live="polite"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Events</h2>
+        <ul id="log-list" class="log-list"></ul>
+      </section>
+    </main>
+
+    <template id="anime-entry-template">
+      <article class="anime-entry">
+        <button type="button" class="remove-entry-btn" title="Remove from queue" aria-label="Remove from queue">x</button>
+
+        <div class="form">
+          <label>AnimePahe URL</label>
+          <input class="anime-url-input" type="url" list="anime-url-options" placeholder="https://animepahe.si/anime/...">
+
+          <div class="center-row">
+            <button type="button" class="auto-fill-url-btn success">Auto Fill URL</button>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>From episode</label>
+              <input class="episode-from-input" type="number" min="1" value="1">
+            </div>
+            <div>
+              <label>To episode</label>
+              <input class="episode-to-input" type="number" min="1" value="12">
+            </div>
+          </div>
+
+          <label class="checkbox-line">
+            <input class="prefer-dub-input" type="checkbox">
+            Download English dub if available
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="../shared/webext.js"></script>
+    <script src="../shared/constants.js"></script>
+    <script src="sidebar.js"></script>
+  </body>
+</html>

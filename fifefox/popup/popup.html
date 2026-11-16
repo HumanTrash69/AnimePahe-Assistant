@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AnimePahe Assistant</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <div class="popup-logo-wrap">
+        <img src="../icons/icon-256.png" alt="" class="popup-hero-logo" onerror="this.style.display='none'">
+      </div>
+      <h1>Welcome to AnimePahe Assistant</h1>
+      <p>Select how you want to use it.</p>
+
+      <div class="actions">
+        <button id="open-sidebar-btn" type="button" class="primary">Open in Sidebar (Recommended)</button>
+        <button id="open-fulltab-btn" type="button">Open in Full Tab</button>
+      </div>
+
+      <div id="message" class="message"></div>
+    </main>
+    <script src="../shared/webext.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
