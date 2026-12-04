@@ -1,14 +1,18 @@
-/* global browser, ANIMEPAHE_ASSISTANT */
+/* global browser, ANIMEPAHE_ASSISTANT, ANIMEPAHE_DOMAINS, ANIMEPAHE_EPISODES */
 (function contentAutomation() {
   "use strict";
 
   var APP = ANIMEPAHE_ASSISTANT;
 
-  if (!APP) {
+  if (!APP || globalThis.animePaheAutomationLoaded) {
     return;
   }
+  globalThis.animePaheAutomationLoaded = true;
 
   var cosmeticStyleId = "animepahe-assistant-cosmetic-style";
+  var builtinKind = ANIMEPAHE_DOMAINS.builtinKind(ANIMEPAHE_DOMAINS.parseWebUrl(location.href));
+
+  if (builtinKind === "ANIMEPAHE") ANIMEPAHE_EPISODES.showAscending();
 
   function sleep(ms) {
     return new Promise(function(resolve) {
@@ -47,22 +51,8 @@
     return !!(element.disabled || element.getAttribute("aria-disabled") === "true" || /\bdisabled\b/i.test(element.className || ""));
   }
 
-  function isAnimePaheHost() {
-    var host = location.hostname.toLowerCase();
-    return APP.HOST_RULES.ANIMEPAHE.some(function(fragment) {
-      return host.indexOf(fragment) >= 0;
-    });
-  }
-
-  function isKwikHost() {
-    var host = location.hostname.toLowerCase();
-    return APP.HOST_RULES.KWIK.some(function(fragment) {
-      return host.indexOf(fragment) >= 0;
-    });
-  }
-
-  function isPaheWinHost() {
-    return location.hostname.toLowerCase().indexOf("pahe.win") >= 0;
+  function websiteKind(payload) {
+    return builtinKind || payload.customKind;
   }
 
   function isPlayPage() {
@@ -134,41 +124,6 @@
     return title.split("::")[0].split("|")[0].trim();
   }
 
-  function detectTotalEpisodes() {
-    var maxEpisode = 0;
-
-    function pushEpisode(value) {
-      var num = Number(value);
-      if (Number.isInteger(num) && num > maxEpisode) {
-        maxEpisode = num;
-      }
-    }
-
-    var selectors = [
-      "[data-episode]",
-      "#scrollArea .dropdown-item",
-      ".episode-menu .dropdown-item",
-      "a[href*='/play/']",
-      ".dropdown-item"
-    ];
-
-    selectors.forEach(function(selector) {
-      Array.from(document.querySelectorAll(selector)).forEach(function(element) {
-        var dataEpisode = element.getAttribute("data-episode");
-        if (dataEpisode) {
-          pushEpisode(dataEpisode);
-        }
-        var text = normalizeText(element.textContent || "");
-        var match = text.match(/episode\s*([0-9]+)/i) || text.match(/^([0-9]+)$/);
-        if (match && match[1]) {
-          pushEpisode(match[1]);
-        }
-      });
-    });
-
-    return maxEpisode > 0 ? maxEpisode : null;
-  }
-
   function detectCaptcha() {
     var bodyText = (document.body ? document.body.innerText : "").toLowerCase();
     if (bodyText.indexOf("verify you are human") >= 0 || bodyText.indexOf("captcha") >= 0 || bodyText.indexOf("cloudflare") >= 0) {
@@ -217,10 +172,6 @@
     return false;
   }
 
-  function episodeRegex(episodeNumber) {
-    return new RegExp("(^|\\D)" + String(episodeNumber) + "(\\D|$)");
-  }
-
   function chooseBest(candidates) {
     if (!candidates.length) {
       return null;
@@ -229,79 +180,6 @@
       return b.score - a.score;
     });
     return candidates[0].element;
-  }
-
-  function findEpisodeLink(episodeNumber) {
-    var regex = episodeRegex(episodeNumber);
-    var direct = document.querySelector("[data-episode='" + episodeNumber + "'] a[href], a[data-episode='" + episodeNumber + "']");
-    if (direct && isVisible(direct)) {
-      return direct;
-    }
-
-    var links = Array.from(document.querySelectorAll("a[href]"));
-    var scored = [];
-
-    links.forEach(function(link) {
-      if (!isVisible(link)) {
-        return;
-      }
-      var href = link.getAttribute("href") || "";
-      if (!href || href.indexOf("javascript:") === 0) {
-        return;
-      }
-
-      var text = normalizeText(link.textContent || "");
-      var score = 0;
-
-      if (regex.test(text)) {
-        score += 8;
-      }
-      if (/episode|ep\.?/i.test(text)) {
-        score += 2;
-      }
-      if (/\/play\//i.test(href)) {
-        score += 7;
-      }
-      if (regex.test(href)) {
-        score += 2;
-      }
-      if (/next|prev|previous/i.test(text)) {
-        score -= 4;
-      }
-
-      if (score >= 8) {
-        scored.push({
-          element: link,
-          score: score
-        });
-      }
-    });
-
-    return chooseBest(scored);
-  }
-
-  function findNextPaginationLink() {
-    var selectors = [
-      "a[rel='next']",
-      ".pagination a.next",
-      ".pagination a[aria-label*='Next']",
-      "a[aria-label='Next']",
-      "a.next"
-    ];
-    for (var index = 0; index < selectors.length; index += 1) {
-      var candidate = document.querySelector(selectors[index]);
-      if (!candidate) {
-        continue;
-      }
-      if (!isVisible(candidate)) {
-        continue;
-      }
-      if (isDisabled(candidate)) {
-        continue;
-      }
-      return candidate;
-    }
-    return null;
   }
 
   function extractQualityTarget(preferredQuality) {
@@ -847,45 +725,11 @@
         reason: "captcha_or_human_check_detected"
       };
     }
-    if (isPlayPage()) {
-      return {
-        status: "already_on_episode"
-      };
+    if (websiteKind(payload) !== "ANIMEPAHE") {
+      throw new Error("Current tab is not an AnimePahe page.");
     }
-    if (!isAnimePaheHost()) {
-      return {
-        status: "failed",
-        reason: "Current tab is not an AnimePahe page."
-      };
-    }
-
-    var episode = Number(payload.episode);
-    var link = findEpisodeLink(episode);
-    if (link) {
-      preferSameTabNavigation(link);
-      await clickElementLikeHuman(link);
-      return {
-        status: "navigating",
-        repeat: false
-      };
-    }
-
-    var paginationAttempt = Number(payload.paginationAttempt) || 0;
-    if (paginationAttempt < APP.LIMITS.MAX_PAGE_NAVIGATION) {
-      var nextLink = findNextPaginationLink();
-      if (nextLink) {
-        await clickElementLikeHuman(nextLink);
-        return {
-          status: "navigating",
-          repeat: true
-        };
-      }
-    }
-
-    return {
-      status: "failed",
-      reason: "Episode link not found. Site structure may have changed."
-    };
+    var catalog = await ANIMEPAHE_EPISODES.readCatalog({ followPager: true, task: payload.range });
+    return { status: "ok", entries: catalog.entries, skipped: catalog.skipped };
   }
 
   async function handleOpenDownloadLink(payload) {
@@ -899,13 +743,14 @@
       };
     }
 
-    if (isKwikHost()) {
+    var kind = websiteKind(payload);
+    if (kind === "KWIK" || kind === "PAHE") {
       return {
         status: "already_ready"
       };
     }
 
-    if (isAnimePaheHost() && isPlayPage()) {
+    if (kind === "ANIMEPAHE" && isPlayPage()) {
       var resolutionOption = await waitForElement(function() {
         return findResolutionOption(payload.preferredQuality, payload.preferEnglishDub);
       }, 10000);
@@ -956,7 +801,7 @@
     };
   }
 
-  async function handleClickFinalDownload() {
+  async function handleClickFinalDownload(payload) {
     await waitForDocumentReady(30000);
     applyCosmeticHiding();
 
@@ -967,14 +812,14 @@
       };
     }
 
-    if (isPaheWinHost()) {
+    if (websiteKind(payload) === "PAHE") {
       var continueButton = await waitForElement(function() {
         return findPaheContinueButton();
       }, 90000);
       if (!continueButton) {
         return {
           status: "failed",
-          reason: "Continue button not found on pahe.win."
+          reason: "Continue button not found on the Pahe redirect page."
         };
       }
 
@@ -990,7 +835,7 @@
       };
     }
 
-    if (isKwikHost()) {
+    if (websiteKind(payload) === "KWIK") {
       var kwikButton = await waitForElement(function() {
         return findKwikDownloadButton();
       }, 90000);
@@ -1037,10 +882,10 @@
     };
   }
 
-  async function handleGetAnimeInfo() {
+  async function handleGetAnimeInfo(payload) {
     await waitForDocumentReady(30000);
 
-    if (!isAnimePaheHost()) {
+    if (websiteKind(payload) !== "ANIMEPAHE") {
       return {
         status: "failed",
         reason: "Current page is not AnimePahe."
@@ -1055,17 +900,25 @@
       };
     }
 
+    // Auto Fill can still supply the title and URL if the site cannot give a complete count.
+    var catalog = await ANIMEPAHE_EPISODES.readCatalog({ followPager: !!payload.followPager }).catch(function() { return null; });
     return {
       status: "ok",
       animeUrl: animeUrl,
       animeTitle: detectAnimeTitle(),
-      totalEpisodes: detectTotalEpisodes()
+      totalEpisodes: catalog ? catalog.entries.filter(entry => Number.isInteger(entry.episode) && !entry.special).length : null
     };
   }
 
   async function handleAction(message) {
-    if (!message || message.type !== APP.MSG.TAB_ACTION) {
-      return undefined;
+    var allowed = message.customOrigin
+      ? message.customOrigin === location.origin && ANIMEPAHE_DOMAINS.isKind(message.customKind)
+      : !!builtinKind;
+    if (!allowed) {
+      return {
+        status: "failed",
+        reason: "The tab moved to a different website."
+      };
     }
 
     if (message.action === APP.ACTIONS.LOCATE_EPISODE) {
@@ -1075,10 +928,10 @@
       return handleOpenDownloadLink(message);
     }
     if (message.action === APP.ACTIONS.CLICK_FINAL_DOWNLOAD) {
-      return handleClickFinalDownload();
+      return handleClickFinalDownload(message);
     }
     if (message.action === APP.ACTIONS.GET_ANIME_INFO) {
-      return handleGetAnimeInfo();
+      return handleGetAnimeInfo(message);
     }
 
     return {
@@ -1088,6 +941,9 @@
   }
 
   browser.runtime.onMessage.addListener(function(message) {
+    if (!message || message.type !== APP.MSG.TAB_ACTION) {
+      return undefined;
+    }
     return handleAction(message).catch(function(error) {
       return {
         status: "failed",

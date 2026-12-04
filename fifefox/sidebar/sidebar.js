@@ -27,12 +27,15 @@
     waitReasonText: document.getElementById("wait-reason-text"),
     queueCountText: document.getElementById("queue-count-text"),
     infoMessage: document.getElementById("info-message"),
+    clearEventsBtn: document.getElementById("clear-events-btn"),
+    eventsMessage: document.getElementById("events-message"),
     logList: document.getElementById("log-list")
   };
 
   var pollingInterval = null;
   var latestState = null;
   var entrySeq = 0;
+  var clearingEvents = false;
 
   function sanitizeUrl(input) {
     if (!input || typeof input !== "string") {
@@ -101,9 +104,14 @@
       var levelClass = log.level === "warn" ? "log-warn" : (log.level === "error" ? "log-error" : "");
       var timestamp = log.at ? new Date(log.at).toLocaleTimeString() : "";
       row.className = levelClass;
-      row.innerHTML = "<span class='log-time'>" + timestamp + "</span>" + (log.message || "");
+      var time = document.createElement("span");
+      time.className = "log-time";
+      time.textContent = timestamp;
+      row.appendChild(time);
+      row.appendChild(document.createTextNode(log.message || ""));
       elements.logList.appendChild(row);
     });
+    elements.clearEventsBtn.disabled = clearingEvents || !elements.logList.childElementCount;
   }
 
   function getAllEntryNodes() {
@@ -123,7 +131,13 @@
   function appendAnimeEntry() {
     var fragment = elements.entryTemplate.content.cloneNode(true);
     var entry = fragment.querySelector(".anime-entry");
-    entry.dataset.entryId = String(entrySeq += 1);
+    entrySeq += 1;
+    entry.querySelectorAll("label[data-field]").forEach(function(label) {
+      var field = label.dataset.field;
+      var input = entry.querySelector("." + field + "-input");
+      input.id = field + "-" + entrySeq;
+      label.htmlFor = input.id;
+    });
     elements.entries.appendChild(fragment);
     refreshEntryButtons();
     refreshStartAvailability();
@@ -153,6 +167,9 @@
         animeUrl: animeUrl,
         episodeFrom: episodeFrom,
         episodeTo: episodeTo,
+        downloadAll: entry.querySelector(".download-all-input").checked,
+        includeSpecials: entry.querySelector(".include-specials-input").checked,
+        websiteNumbers: entry.querySelector(".website-numbers-input").checked,
         preferEnglishDub: preferEnglishDub
       });
     });
@@ -164,11 +181,12 @@
       throw new Error("Add at least one AnimePahe URL.");
     }
     jobs.forEach(function(job, index) {
+      if (job.downloadAll) return;
       if (!Number.isInteger(job.episodeFrom) || !Number.isInteger(job.episodeTo) || job.episodeFrom <= 0 || job.episodeTo <= 0) {
         throw new Error("Episode range must be positive integers for anime #" + (index + 1) + ".");
       }
       if (job.episodeFrom > job.episodeTo) {
-        throw new Error("From episode must be <= to episode for anime #" + (index + 1) + ".");
+        throw new Error("Range start must be <= range end for anime #" + (index + 1) + ".");
       }
     });
   }
@@ -208,7 +226,8 @@
         removeBtn.disabled = running;
       }
       Array.from(entry.querySelectorAll("input")).forEach(function(input) {
-        input.disabled = running;
+        input.disabled = running || (entry.querySelector(".download-all-input").checked
+          && input.matches(".episode-from-input, .episode-to-input, .website-numbers-input"));
       });
     });
   }
@@ -218,18 +237,28 @@
     var automation = state.automation || {};
     var status = automation.status || APP.STATUS.IDLE;
     var completedCount = (automation.completed || []).length;
+    var failedCount = (automation.failed || []).reduce((sum, task) => sum + (task.count || 1), 0);
     var totalCount = Number(automation.totalCount) || 0;
-    var queueCount = (automation.queue || []).length;
+    var queueCount = (automation.queue || []).reduce((sum, task) =>
+      sum + (task.fromPosition == null ? 1 : task.toPosition - task.fromPosition + 1), 0);
     var current = automation.current || null;
 
-    elements.statusPill.textContent = status;
-    elements.statusPill.className = "pill " + status;
-    elements.progressText.textContent = completedCount + " / " + totalCount;
+    var finishedWithErrors = status === APP.STATUS.COMPLETED && failedCount > 0;
+    elements.statusPill.textContent = finishedWithErrors ? "Finished with errors" : status.charAt(0).toUpperCase() + status.slice(1);
+    elements.statusPill.className = "pill " + (finishedWithErrors ? APP.STATUS.FAILED : status);
+    elements.progressText.textContent = completedCount + " / " + totalCount
+      + (failedCount ? " · " + failedCount + " failed" : "");
     elements.queueCountText.textContent = String(queueCount);
-    elements.waitReasonText.textContent = automation.waitReason || "-";
+    var reason = automation.waitReason;
+    if (reason && reason.startsWith("captcha")) {
+      reason = "Solve the verification in the automation tab, then press Resume.";
+    } else if (reason === "paused_by_user") {
+      reason = "Paused by you";
+    }
+    elements.waitReasonText.textContent = reason || "—";
 
     if (current) {
-      elements.currentText.textContent = "Ep " + current.episode + " - " + stageToLabel(current.stage);
+      elements.currentText.textContent = current.fromPosition != null ? "Reading episode list" : "Ep " + current.episode + " - " + stageToLabel(current.stage);
     } else {
       elements.currentText.textContent = "none";
     }
@@ -314,6 +343,21 @@
     }
   }
 
+  async function onClearEvents() {
+    clearingEvents = true;
+    elements.clearEventsBtn.disabled = true;
+    try {
+      var response = await sendMessage(APP.MSG.CLEAR_EVENTS);
+      renderState(response.state);
+      elements.eventsMessage.textContent = "Events cleared.";
+    } catch (error) {
+      elements.eventsMessage.textContent = "Could not clear events: " + toErrorMessage(error);
+    } finally {
+      clearingEvents = false;
+      elements.clearEventsBtn.disabled = !elements.logList.childElementCount;
+    }
+  }
+
   function bindEvents() {
     if (elements.openFullscreenBtn) {
       elements.openFullscreenBtn.addEventListener("click", function() {
@@ -365,6 +409,7 @@
     elements.pauseBtn.addEventListener("click", onPause);
     elements.resumeBtn.addEventListener("click", onResume);
     elements.stopBtn.addEventListener("click", onStop);
+    elements.clearEventsBtn.addEventListener("click", onClearEvents);
 
     browser.runtime.onMessage.addListener(function(message) {
       if (!message || message.type !== APP.MSG.STATE_UPDATE || !message.state) {

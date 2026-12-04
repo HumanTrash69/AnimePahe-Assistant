@@ -1,0 +1,23 @@
+html,
+body {
+  width: 320px;
+}
+
+.popup {
+  padding: 12px;
+}
+
+.popup .app-header {
+  margin-bottom: 12px;
+}
+
+.actions {
+  display: grid;
+  gap: var(--gap);
+}
+
+.popup .domain-settings {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}

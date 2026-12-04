@@ -22,8 +22,8 @@ body {
   align-content: start;
 }
 
-@media (min-width: 1050px) {
+@media (min-width: 820px) {
   .fullpage-layout {
-    grid-template-columns: 1.35fr 1fr;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
   }
 }

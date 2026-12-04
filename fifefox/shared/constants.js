@@ -8,7 +8,9 @@
   var APP = {
     NAME: "AnimePahe Assistant",
     STORAGE_KEYS: {
-      STATE: "animepahe_assistant_state_v1"
+      THEME: "animepahe_assistant_theme_v1",
+      STATE: "animepahe_assistant_state_v1",
+      CUSTOM_DOMAINS: "animepahe_assistant_custom_domains_v1"
     },
     STATUS: {
       IDLE: "idle",
@@ -28,12 +30,14 @@
     },
     MSG: {
       GET_STATE: "GET_STATE",
+      CLEAR_EVENTS: "CLEAR_EVENTS",
       START_AUTOMATION: "START_AUTOMATION",
       PAUSE_AUTOMATION: "PAUSE_AUTOMATION",
       RESUME_AUTOMATION: "RESUME_AUTOMATION",
       STOP_AUTOMATION: "STOP_AUTOMATION",
       GET_ACTIVE_ANIME_INFO: "GET_ACTIVE_ANIME_INFO",
       GET_ANIME_INFO: "GET_ANIME_INFO",
+      CHANGE_CUSTOM_DOMAIN: "CHANGE_CUSTOM_DOMAIN",
       STATE_UPDATE: "STATE_UPDATE",
       TAB_ACTION: "TAB_ACTION"
     },
@@ -44,13 +48,14 @@
       GET_ANIME_INFO: "GET_ANIME_INFO"
     },
     HOST_RULES: {
-      ANIMEPAHE: ["animepahe.si", "animepahe.com", "animepahe.org", "anmepahe.org"],
-      KWIK: ["kwik.cx"]
+      ANIMEPAHE: ["animepahe.pw", "animepahe.si", "animepahe.com", "animepahe.org"],
+      KWIK: ["kwik.cx"],
+      PAHE: ["pahe.win"]
     },
     DEFAULTS: {
       MIN_DELAY_MS: 1200,
       MAX_DELAY_MS: 2600,
-      MAX_RETRIES: 2,
+      MAX_RETRIES: 5,
       PREFERRED_QUALITY: "1080p"
     },
     LIMITS: {

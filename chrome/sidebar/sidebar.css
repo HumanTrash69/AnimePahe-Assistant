@@ -1,0 +1,267 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+}
+
+.panel {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--panel-radius);
+  padding: 12px;
+}
+
+.app-header + #theme-message + h2 {
+  margin-top: 12px;
+}
+
+.sidebar-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 6px;
+}
+
+.sidebar-logo {
+  width: 22px;
+  height: 22px;
+}
+
+.sidebar-header .theme-control {
+  text-align: end;
+}
+
+.sidebar-header #open-fullscreen-btn {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .sidebar-header .open-tab-prefix {
+    display: none;
+  }
+}
+
+.queue-help {
+  margin: 0 0 var(--gap);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.anime-entries {
+  display: grid;
+  gap: 8px;
+}
+
+.anime-entry {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 10px 10px;
+  background: var(--surface);
+}
+
+.remove-entry-btn {
+  --button-ink: var(--danger-text);
+  --button-hover: var(--danger-hover);
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+  font-size: 16px;
+}
+
+.form label {
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.anime-entry .form > label:first-child {
+  padding-right: 26px;
+}
+
+.form input:not([type="checkbox"]),
+.form select,
+.queue-add-btn {
+  width: 100%;
+}
+
+.queue-add-btn {
+  margin-top: var(--gap);
+}
+
+.center-row {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gap);
+}
+
+.auto-fill-url-btn {
+  --button-bg: #1f7a44;
+  --button-hover: #176537;
+  --button-ink: #fff;
+  border-color: transparent;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+
+.form .checkbox-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.checkbox-line input {
+  margin: 2px 0 0;
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#start-btn {
+  --action-bg: #0f766e;
+}
+
+#pause-btn {
+  --action-bg: #c27700;
+  --action-ink: #20140a;
+}
+
+#resume-btn {
+  --action-bg: #1d4ed8;
+}
+
+#stop-btn {
+  --action-bg: #b91c1c;
+}
+
+.control-row button,
+.control-row button:hover:not(:disabled),
+.control-row button:disabled {
+  background: var(--action-bg);
+  border-color: var(--action-bg);
+  color: var(--action-ink, #fff);
+}
+
+.control-row button:disabled {
+  opacity: .6;
+}
+
+@media (max-width: 340px) {
+  .control-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.status-line {
+  display: grid;
+  grid-template-columns: minmax(82px, .6fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.status-line > :first-child {
+  color: var(--muted);
+}
+
+.status-line > :last-child {
+  text-align: right;
+}
+
+.pill {
+  justify-self: end;
+  border-radius: 999px;
+  padding: 2px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.pill.running {
+  background: var(--active-bg);
+  color: var(--active-text);
+}
+
+.pill.paused {
+  background: var(--warn-bg);
+  color: var(--warn-text);
+}
+
+.pill.completed {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+.pill.failed {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.section-header h2 {
+  margin: 0;
+}
+
+.log-list {
+  max-height: 220px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  list-style: none;
+  font-size: 12px;
+}
+
+.log-list:empty {
+  margin: 0;
+}
+
+.log-list li {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+
+.log-time {
+  margin-right: 6px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.log-warn {
+  color: var(--warn-text);
+}
+
+.log-error {
+  color: var(--danger-text);
+}
+

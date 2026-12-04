@@ -1,0 +1,260 @@
+:root:not([data-theme]) {
+  visibility: hidden;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #f7f5f7;
+  --panel: #fff;
+  --surface: #f2eff3;
+  --field: #fff;
+  --ink: #241f28;
+  --muted: #625b67;
+  --line: #dcd5de;
+  --control-line: #8f8593;
+  --hover: #e9e2eb;
+  --accent: #b50a53;
+  --accent-hover: #990241;
+  --on-accent: #fff;
+  --focus: #a91054;
+  --active-bg: #f9dce9;
+  --active-text: #8c0b43;
+  --warn-bg: #f9ebcb;
+  --warn-text: #714700;
+  --success-bg: #e0f3e8;
+  --success-text: #215b40;
+  --danger-bg: #fbe3e4;
+  --danger-hover: #f6d0d3;
+  --danger-text: #8e2533;
+  --radius: 6px;
+  --panel-radius: 9px;
+  --gap: 8px;
+}
+
+:root:is([data-theme="animepahe"], [data-theme="dark"]) {
+  color-scheme: dark;
+  --bg: #17171c;
+  --panel: #202027;
+  --surface: #292830;
+  --field: #19191f;
+  --ink: #f3eff4;
+  --muted: #c2bac8;
+  --line: #46414b;
+  --control-line: #817688;
+  --hover: #36313d;
+  --accent: #c40c59;
+  --accent-hover: #ad074e;
+  --on-accent: #fff;
+  --focus: #ff8abc;
+  --active-bg: #492538;
+  --active-text: #ffc2dd;
+  --warn-bg: #433522;
+  --warn-text: #ffd58a;
+  --success-bg: #253e34;
+  --success-text: #a8e4bd;
+  --danger-bg: #492a33;
+  --danger-hover: #59323e;
+  --danger-text: #ffbac3;
+}
+
+:root[data-theme="dark"] {
+  --bg: #000;
+  --panel: #000;
+  --surface: #080808;
+  --field: #000;
+  --line: #363636;
+  --control-line: #797979;
+  --hover: #1b1b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  font: 13px/1.45 "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  color: var(--ink);
+}
+
+:root[data-theme] {
+  background: var(--bg);
+}
+
+h1,
+h2 {
+  margin: 0 0 var(--gap);
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.brand-title h1 {
+  margin: 0;
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.theme-control {
+  min-width: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.github-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 34px;
+  border-radius: var(--radius);
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.github-link:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+.github-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.theme-control label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.theme-control select {
+  width: 100%;
+  max-width: 108px;
+  font-size: 12px;
+  border-radius: 999px;
+  padding-inline-start: 10px;
+  background: var(--surface);
+}
+
+input,
+select,
+button {
+  font: inherit;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  min-height: 34px;
+  padding: 6px 8px;
+}
+
+input,
+select {
+  background: var(--field);
+  color: var(--ink);
+  min-width: 0;
+}
+
+input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+input[type="checkbox"] {
+  min-height: 0;
+  accent-color: var(--accent);
+}
+
+button {
+  --button-bg: var(--surface);
+  --button-hover: var(--hover);
+  --button-ink: var(--ink);
+  background: var(--button-bg);
+  color: var(--button-ink);
+  text-align: center;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+button.primary {
+  --button-bg: var(--accent);
+  --button-hover: var(--accent-hover);
+  --button-ink: var(--on-accent);
+  border-color: transparent;
+  font-weight: 650;
+}
+
+button.danger {
+  --button-bg: var(--danger-bg);
+  --button-hover: var(--danger-hover);
+  --button-ink: var(--danger-text);
+}
+
+button:disabled {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: default;
+}
+
+:is(button, input, select, summary):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+#theme-message,
+.info-message {
+  color: var(--muted);
+}
+
+#theme-message,
+.info-message {
+  overflow-wrap: anywhere;
+  margin: var(--gap) 0 0;
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 12px;
+}
+
+#theme-message:empty,
+.info-message:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

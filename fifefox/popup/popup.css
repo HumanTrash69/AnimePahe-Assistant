@@ -1,73 +1,23 @@
-* {
-  box-sizing: border-box;
-}
-
 html,
 body {
-  margin: 0;
-  padding: 0;
   width: 320px;
-  font-family: "Segoe UI", "Noto Sans", sans-serif;
-  background: #f6f8fb;
-  color: #1f2933;
 }
 
 .popup {
   padding: 12px;
 }
 
-h1 {
-  margin: 0 0 8px;
-  font-size: 16px;
-  line-height: 1.25;
-  text-align: center;
-}
-
-.popup-logo-wrap {
-  display: flex;
-  justify-content: center;
-  margin-bottom: 8px;
-}
-
-.popup-hero-logo {
-  width: 96px;
-  height: 96px;
-  object-fit: contain;
-}
-
-p {
-  margin: 0 0 12px;
-  font-size: 12px;
-  color: #64748b;
-  text-align: center;
+.popup .app-header {
+  margin-bottom: 12px;
 }
 
 .actions {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
+  gap: var(--gap);
 }
 
-button {
-  width: 100%;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
-  padding: 9px 10px;
-  font-size: 13px;
-  cursor: pointer;
-  text-align: center;
-  background: #edf2f7;
-}
-
-button.primary {
-  background: #0f766e;
-  border-color: #0f766e;
-  color: #fff;
-}
-
-.message {
-  margin-top: 10px;
-  min-height: 18px;
-  font-size: 12px;
-  color: #64748b;
+.popup .domain-settings {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
 }

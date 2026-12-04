@@ -1,0 +1,59 @@
+.domain-settings {
+  font-size: 13px;
+}
+
+.domain-settings summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.domain-settings p:not(.info-message) {
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+.domain-settings form {
+  display: grid;
+  gap: 6px;
+}
+
+.domain-settings input,
+.domain-settings select {
+  width: 100%;
+}
+
+.domain-settings form button {
+  margin-top: 3px;
+}
+
+.domain-settings h2 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.domain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.domain-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.domain-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.domain-actions button {
+  width: auto;
+  min-height: 30px;
+  font-size: 12px;
+}
+

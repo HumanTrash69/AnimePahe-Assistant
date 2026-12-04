@@ -1,0 +1,77 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "121",
+  "name": "AnimePahe Assistant",
+  "version": "2.0.0",
+  "description": "Sidebar and full-page browser automation assistant for AnimePahe episode downloads.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "downloads",
+    "scripting",
+    "sidePanel",
+    "alarms"
+  ],
+  "host_permissions": [
+    "*://animepahe.pw/*",
+    "*://*.animepahe.pw/*",
+    "*://animepahe.si/*",
+    "*://*.animepahe.si/*",
+    "*://animepahe.com/*",
+    "*://*.animepahe.com/*",
+    "*://animepahe.org/*",
+    "*://*.animepahe.org/*",
+    "*://kwik.cx/*",
+    "*://*.kwik.cx/*",
+    "*://pahe.win/*",
+    "*://*.pahe.win/*"
+  ],
+  "optional_host_permissions": ["http://*/*", "https://*/*"],
+  "background": {
+    "service_worker": "background/chrome_worker.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    },
+    "default_title": "AnimePahe Assistant",
+    "default_popup": "popup/popup.html"
+  },
+  "side_panel": {
+    "default_path": "sidebar/sidebar.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://animepahe.pw/*",
+        "*://*.animepahe.pw/*",
+        "*://animepahe.si/*",
+        "*://*.animepahe.si/*",
+        "*://animepahe.com/*",
+        "*://*.animepahe.com/*",
+        "*://animepahe.org/*",
+        "*://*.animepahe.org/*",
+        "*://kwik.cx/*",
+        "*://*.kwik.cx/*",
+        "*://pahe.win/*",
+        "*://*.pahe.win/*"
+      ],
+      "js": [
+        "shared/webext.js",
+        "shared/constants.js",
+        "shared/domains.js",
+        "shared/episodes.js",
+        "content/automation.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

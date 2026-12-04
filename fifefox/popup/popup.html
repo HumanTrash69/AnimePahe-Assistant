@@ -4,24 +4,48 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>AnimePahe Assistant</title>
+    <script src="../shared/webext.js"></script>
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/theme.js"></script>
+    <link rel="stylesheet" href="../shared/theme.css">
     <link rel="stylesheet" href="popup.css">
+    <link rel="stylesheet" href="../shared/domain-settings.css">
   </head>
   <body>
     <main class="popup">
-      <div class="popup-logo-wrap">
-        <img src="../icons/icon-256.png" alt="" class="popup-hero-logo" onerror="this.style.display='none'">
-      </div>
-      <h1>Welcome to AnimePahe Assistant</h1>
-      <p>Select how you want to use it.</p>
+      <header class="app-header">
+        <div class="brand-title">
+          <img src="../icons/icon-64.png" alt="" class="brand-logo">
+          <h1>AnimePahe Assistant</h1>
+        </div>
+        <div class="toolbar-actions">
+          <div class="theme-control">
+            <label for="theme-select">Theme</label>
+            <select id="theme-select" title="Theme" disabled>
+              <option value="light">Light</option>
+              <option value="animepahe">AnimePahe</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <a class="github-link" href="https://github.com/HumanTrash69/AnimePahe-Assistant" target="_blank" rel="noopener noreferrer" title="GitHub Repository" aria-label="GitHub Repository">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.94.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.16a10.8 10.8 0 0 1 5.63 0c2.15-1.46 3.09-1.16 3.09-1.16.61 1.55.23 2.69.11 2.98.73.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.08c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/>
+            </svg>
+          </a>
+        </div>
+      </header>
+      <p id="theme-message" role="status"></p>
 
       <div class="actions">
-        <button id="open-sidebar-btn" type="button" class="primary">Open in Sidebar (Recommended)</button>
+        <button id="open-sidebar-btn" type="button" class="primary">Open in Sidebar</button>
         <button id="open-fulltab-btn" type="button">Open in Full Tab</button>
       </div>
 
-      <div id="message" class="message"></div>
+      <div id="message" class="info-message" role="status"></div>
+      <details id="domain-settings" class="domain-settings"></details>
     </main>
-    <script src="../shared/webext.js"></script>
+    <script src="../shared/domains.js"></script>
+    <script src="../shared/domain-settings.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>
